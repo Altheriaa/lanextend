@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'"
+    />
+    <title>LanExtend Host</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="titlebar">
+      <img src="../../resources/icon.png" alt="" class="logo" />
+      <span class="app-name">LanExtend</span>
+      <span class="ver" id="ver"></span>
+    </header>
+
+    <main>
+      <section class="status-row">
+        <div class="pill" id="statusPill" data-state="offline">
+          <span class="dot"></span><span id="statusText">Offline</span>
+        </div>
+        <button id="gamingBtn" class="btn ghost" disabled title="Tutup jendela UI, server tetap jalan di System Tray">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9v2H5v2h2v2h2v-2h2v-2H9V9H7Zm9.5 1a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM6 5h12a5 5 0 0 1 5 5v4a5 5 0 0 1-8.9 3.1L13 16h-2l-1.1 1.1A5 5 0 0 1 1 14v-4a5 5 0 0 1 5-5Z"/></svg>
+          Gaming Mode (Tray)
+        </button>
+      </section>
+
+      <section class="card">
+        <div class="field">
+          <label for="monitorSelect">Target Monitor</label>
+          <div class="row">
+            <select id="monitorSelect"></select>
+            <button id="refreshBtn" class="icon-btn" title="Refresh daftar monitor" aria-label="Refresh daftar monitor">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35Z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="outputIdx" title="Fallback bila layar yang tertangkap tertukar">Output Index (DXGI)</label>
+            <select id="outputIdx"></select>
+          </div>
+          <div class="field">
+            <label for="encoderSelect">Encoder</label>
+            <select id="encoderSelect"></select>
+          </div>
+        </div>
+        <div class="grid3">
+          <div class="field">
+            <label>FPS</label>
+            <div class="segmented" id="fpsGroup" role="radiogroup">
+              <button type="button" data-fps="15" role="radio">15</button>
+              <button type="button" data-fps="20" role="radio">20</button>
+              <button type="button" data-fps="30" role="radio">30</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="bitrateInput">Bitrate (kbps)</label>
+            <input id="bitrateInput" type="number" min="1500" max="4000" step="250" />
+          </div>
+          <div class="field">
+            <label for="portInput">Port</label>
+            <input id="portInput" type="number" min="1024" max="65535" step="1" />
+          </div>
+        </div>
+      </section>
+
+      <section class="card connection" id="connCard" data-active="false">
+        <div class="conn-info">
+          <label for="ifaceSelect">Network Interface</label>
+          <select id="ifaceSelect"></select>
+          <div class="url-row">
+            <a id="urlLink" class="url" href="#" title="Buka di browser PC (preview)">Start Host untuk mendapatkan URL</a>
+          </div>
+          <div class="url-actions">
+            <button id="copyBtn" class="btn small" disabled>Copy URL</button>
+            <span class="hint" id="connHint">Buka di Chrome/Safari Mac</span>
+          </div>
+        </div>
+        <div class="qr-wrap">
+          <img id="qrImg" alt="QR Code URL client" hidden />
+          <div class="qr-placeholder" id="qrPlaceholder">QR</div>
+        </div>
+      </section>
+
+      <div class="message" id="messageBar" role="status" hidden></div>
+    </main>
+
+    <footer class="actions">
+      <div class="tools">
+        <button id="ffmpegStatus" class="ffmpeg" data-state="checking" title="Klik untuk memeriksa ulang FFmpeg">
+          <span class="dot"></span><span id="ffmpegText">Memeriksa FFmpeg…</span>
+        </button>
+        <div class="links">
+          <button id="testBtn" class="link" title="Uji capture + encode 10 frame dengan pengaturan saat ini">Uji Capture</button>
+          <button id="firewallBtn" class="link" title="Tambah aturan Windows Firewall (Private) — butuh Admin">Firewall</button>
+        </div>
+      </div>
+      <button id="startBtn" class="btn primary big">Start Host</button>
+    </footer>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
